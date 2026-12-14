@@ -23,3 +23,157 @@ is runtime polymorphism.
 Abstraction:
 Abstraction means hiding implementation details and showing only
 essential information to the user.
+
+
+JAVA OOP - MORE TOPICS
+
+Constructor:
+A constructor is a special method with the same name as the class and
+no return type. It runs automatically when an object is created and is
+used to initialize the object. If no constructor is written, Java gives
+a default constructor. A constructor can be overloaded.
+
+this keyword:
+this refers to the current object. It is used to separate instance
+variables from parameters with the same name, and to call another
+constructor of the same class using this(...).
+
+super keyword:
+super refers to the parent class. It is used to call the parent
+constructor using super(...), and to access parent methods or variables
+that are overridden or hidden in the child class.
+
+Method overloading:
+Same method name, different parameter list (number, type or order of
+parameters) in the same class. Decided at compile time.
+
+Method overriding:
+A child class gives its own implementation of a method that already
+exists in the parent class. The method name, parameters and return type
+must match. Decided at runtime. The @Override annotation helps catch
+mistakes.
+
+Abstract class:
+A class declared with the abstract keyword. It cannot be instantiated.
+It can have abstract methods (no body) and normal methods, plus
+constructors and variables. A child class must implement all abstract
+methods or be abstract itself.
+
+Interface:
+An interface defines a contract of methods that a class must implement,
+using the implements keyword. A class can implement many interfaces,
+which is how Java gets multiple inheritance of type. Methods are public
+and abstract by default; Java 8 added default and static methods.
+
+Abstract class vs interface:
+Use an abstract class when classes share state and common code. Use an
+interface to define a capability that unrelated classes can have. A
+class can extend only one class but implement many interfaces.
+
+static keyword:
+static members belong to the class, not to any object. A static
+variable is shared by all objects. A static method can be called
+without creating an object, but it cannot use this or directly access
+non-static members.
+
+final keyword:
+A final variable cannot be changed after it is assigned. A final method
+cannot be overridden. A final class cannot be extended.
+
+Access modifiers:
+private: visible only inside the same class.
+default (no keyword): visible inside the same package.
+protected: visible inside the same package and in child classes.
+public: visible everywhere.
+
+Types of inheritance in Java:
+Single, multilevel and hierarchical inheritance are supported with
+classes. Multiple inheritance with classes is not allowed, to avoid the
+diamond problem. It is achieved through interfaces.
+
+Object creation:
+Person p = new Person();
+The reference variable p is stored on the stack. The object is created
+on the heap with the new keyword.
+
+
+JAVA BASICS
+
+JVM, JRE and JDK:
+JVM runs Java bytecode. JRE is the JVM plus libraries needed to run
+programs. JDK is the JRE plus tools like the compiler (javac) needed to
+develop programs.
+
+How Java runs:
+Source code (.java) is compiled by javac into bytecode (.class). The
+JVM runs the bytecode, which is why Java is platform independent.
+
+String:
+String objects are immutable, so their value cannot change after
+creation. String literals are stored in the string pool. StringBuilder
+and StringBuffer are mutable; StringBuffer is thread safe and slower.
+
+== and equals():
+== compares references (whether two variables point to the same
+object). equals() compares the content of objects, for example two
+strings with the same characters.
+
+Array:
+An array stores a fixed number of elements of the same type. Its size
+cannot change after creation. Index starts from 0.
+
+
+EXCEPTION HANDLING
+
+Exception:
+An exception is an event that disrupts the normal flow of a program.
+Java handles it using try, catch, finally, throw and throws.
+
+Checked and unchecked exceptions:
+Checked exceptions are checked at compile time and must be handled or
+declared, for example IOException. Unchecked exceptions occur at
+runtime, for example NullPointerException and
+ArrayIndexOutOfBoundsException.
+
+finally block:
+The finally block runs whether or not an exception occurs. It is
+usually used to close resources.
+
+throw and throws:
+throw is used to actually throw an exception inside a method. throws is
+used in the method signature to declare that the method may throw an
+exception.
+
+
+COLLECTIONS
+
+Collections framework:
+A set of classes and interfaces for storing and processing groups of
+objects, found in the java.util package.
+
+List, Set and Map:
+List keeps insertion order and allows duplicates (ArrayList,
+LinkedList). Set does not allow duplicates (HashSet, TreeSet). Map
+stores key-value pairs with unique keys (HashMap, TreeMap).
+
+ArrayList vs LinkedList:
+ArrayList uses a dynamic array and is fast for reading by index.
+LinkedList uses nodes and is faster for inserting or deleting in the
+middle.
+
+HashMap:
+HashMap stores key-value pairs using hashing. It allows one null key
+and is not synchronized.
+
+
+MULTITHREADING
+
+Thread:
+A thread is a lightweight unit of execution inside a program. In Java
+a thread can be created by extending the Thread class or by
+implementing the Runnable interface.
+
+Synchronization:
+Synchronization controls access to shared data so that only one thread
+uses it at a time. The synchronized keyword is used on methods or
+blocks.
