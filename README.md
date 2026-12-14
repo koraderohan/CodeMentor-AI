@@ -121,10 +121,10 @@ pip install -r requirements.txt
 ### 3️⃣ Add your API key
 
 ```bash
-export GEMINI_API_KEY=your_key  # PowerShell: $env:GEMINI_API_KEY="your_key"
+cp .env.example .env            # Windows: copy .env.example .env
 ```
 
-Get a key from [Google AI Studio](https://aistudio.google.com/apikey).
+Open `.env` and paste your key. Get one from [Google AI Studio](https://aistudio.google.com/apikey).
 
 ### 4️⃣ Build the frontend
 
@@ -149,7 +149,7 @@ Open **http://localhost:5000**
 
 ## 🔐 Environment Variables
 
-Copy `.env.example` to `.env`:
+Copy `.env.example` to `.env` in the project root and fill in your values:
 
 ```
 GEMINI_API_KEY=your_gemini_api_key_here
@@ -157,6 +157,13 @@ CORS_ORIGINS=http://localhost:5173   # optional
 PORT=5000                            # optional
 ```
 
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `GEMINI_API_KEY` | Yes | Your Google Gemini API key |
+| `CORS_ORIGINS` | No | Comma-separated origins allowed to call `/api/*` |
+| `PORT` | No | Port for local run (default `5000`) |
+
+On a hosting platform, set the same variables in its environment settings instead.
 Never commit your `.env` file.
 
 ---
